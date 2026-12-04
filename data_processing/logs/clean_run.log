@@ -1,0 +1,19 @@
+acs1_2009: 3,030,728 -> 1,088,264 employees, immigrant share 16.7%
+acs1_2010: 3,061,692 -> 1,077,486 employees, immigrant share 17.1%
+acs1_2011: 3,112,017 -> 1,055,910 employees, immigrant share 17.3%
+acs1_2012: 3,113,030 -> 1,060,170 employees, immigrant share 17.4%
+acs1_2013: 3,132,795 -> 1,080,730 employees, immigrant share 17.6%
+acs1_2014: 3,132,610 -> 1,078,920 employees, immigrant share 17.8%
+acs1_2015: 3,147,005 -> 1,087,594 employees, immigrant share 18.1%
+acs1_2016: 3,156,487 -> 1,093,478 employees, immigrant share 18.1%
+acs1_2017: 3,190,040 -> 1,113,367 employees, immigrant share 18.2%
+acs1_2018: 3,214,539 -> 1,121,717 employees, immigrant share 18.3%
+acs1_2019: 3,239,553 -> 1,127,555 employees, immigrant share 18.2%
+acs1_2021: 3,252,599 -> 1,091,178 employees, immigrant share 18.1%
+acs1_2022: 3,373,378 -> 1,142,482 employees, immigrant share 18.2%
+acs1_2023: 3,405,809 -> 1,159,659 employees, immigrant share 18.7%
+acs1_2024: 3,422,888 -> 1,162,219 employees, immigrant share 19.4%
+wrote cleaned_data\employees_acs1_2009_2024.parquet
+acs5_2020_2024: 16,095,728 -> 5,461,153 employees, immigrant share 18.7%
+wrote cleaned_data\employees_acs5_2020_2024.parquet
+wrote cleaned_data\cleaning_summary.csv

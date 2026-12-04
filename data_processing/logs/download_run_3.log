@@ -1,0 +1,88 @@
+16 PUMS samples, about 0.0 B still to download
+
+[acs1_2009] https://www2.census.gov/programs-surveys/acs/data/pums/2009/1-Year/csv_pus.zip
+  already downloaded: acs1_2009_csv_pus.zip (553.5 MB)
+  dictionary already present: PUMSDataDict09.pdf
+  parquet already present: acs1_2009_person.parquet
+
+[acs1_2010] https://www2.census.gov/programs-surveys/acs/data/pums/2010/1-Year/csv_pus.zip
+  already downloaded: acs1_2010_csv_pus.zip (569.0 MB)
+  dictionary already present: PUMSDataDict10.pdf
+  parquet already present: acs1_2010_person.parquet
+
+[acs1_2011] https://www2.census.gov/programs-surveys/acs/data/pums/2011/1-Year/csv_pus.zip
+  already downloaded: acs1_2011_csv_pus.zip (579.6 MB)
+  dictionary already present: PUMSDataDict11.pdf
+  parquet already present: acs1_2011_person.parquet
+
+[acs1_2012] https://www2.census.gov/programs-surveys/acs/data/pums/2012/1-Year/csv_pus.zip
+  already downloaded: acs1_2012_csv_pus.zip (584.0 MB)
+  dictionary already present: PUMS_Data_Dictionary_2012.pdf
+  parquet already present: acs1_2012_person.parquet
+
+[acs1_2013] https://www2.census.gov/programs-surveys/acs/data/pums/2013/1-Year/csv_pus.zip
+  already downloaded: acs1_2013_csv_pus.zip (587.8 MB)
+  dictionary already present: PUMSDataDict13.txt
+  parquet already present: acs1_2013_person.parquet
+
+[acs1_2014] https://www2.census.gov/programs-surveys/acs/data/pums/2014/1-Year/csv_pus.zip
+  already downloaded: acs1_2014_csv_pus.zip (591.3 MB)
+  dictionary already present: PUMSDataDict14.txt
+  parquet already present: acs1_2014_person.parquet
+
+[acs1_2015] https://www2.census.gov/programs-surveys/acs/data/pums/2015/1-Year/csv_pus.zip
+  already downloaded: acs1_2015_csv_pus.zip (594.6 MB)
+  dictionary already present: PUMSDataDict15.txt
+  parquet already present: acs1_2015_person.parquet
+
+[acs1_2016] https://www2.census.gov/programs-surveys/acs/data/pums/2016/1-Year/csv_pus.zip
+  already downloaded: acs1_2016_csv_pus.zip (597.2 MB)
+  dictionary already present: PUMSDataDict16.txt
+  parquet already present: acs1_2016_person.parquet
+
+[acs1_2017] https://www2.census.gov/programs-surveys/acs/data/pums/2017/1-Year/csv_pus.zip
+  already downloaded: acs1_2017_csv_pus.zip (599.7 MB)
+  dictionary already present: PUMS_Data_Dictionary_2017.csv
+  parquet already present: acs1_2017_person.parquet
+
+[acs1_2018] https://www2.census.gov/programs-surveys/acs/data/pums/2018/1-Year/csv_pus.zip
+  already downloaded: acs1_2018_csv_pus.zip (536.2 MB)
+  dictionary already present: PUMS_Data_Dictionary_2018.csv
+  parquet already present: acs1_2018_person.parquet
+
+[acs1_2019] https://www2.census.gov/programs-surveys/acs/data/pums/2019/1-Year/csv_pus.zip
+  already downloaded: acs1_2019_csv_pus.zip (541.5 MB)
+  dictionary already present: PUMS_Data_Dictionary_2019.csv
+  parquet already present: acs1_2019_person.parquet
+
+[acs1_2021] https://www2.census.gov/programs-surveys/acs/data/pums/2021/1-Year/csv_pus.zip
+  already downloaded: acs1_2021_csv_pus.zip (544.7 MB)
+  dictionary already present: PUMS_Data_Dictionary_2021.csv
+  parquet already present: acs1_2021_person.parquet
+
+[acs1_2022] https://www2.census.gov/programs-surveys/acs/data/pums/2022/1-Year/csv_pus.zip
+  already downloaded: acs1_2022_csv_pus.zip (563.7 MB)
+  dictionary already present: PUMS_Data_Dictionary_2022.csv
+  parquet already present: acs1_2022_person.parquet
+
+[acs1_2023] https://www2.census.gov/programs-surveys/acs/data/pums/2023/1-Year/csv_pus.zip
+  already downloaded: acs1_2023_csv_pus.zip (569.6 MB)
+  dictionary already present: PUMS_Data_Dictionary_2023.csv
+  parquet already present: acs1_2023_person.parquet
+
+[acs1_2024] https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip
+  already downloaded: acs1_2024_csv_pus.zip (574.9 MB)
+  dictionary already present: PUMS_Data_Dictionary_2024.csv
+  parquet already present: acs1_2024_person.parquet
+
+[acs5_2020_2024] https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_pus.zip
+  already downloaded: acs5_2020_2024_csv_pus.zip (2.1 GB)
+  dictionary already present: PUMS_Data_Dictionary_2020-2024.csv
+  parquet already present: acs5_2020_2024_person.parquet
+
+CPI-U (BLS series CUUR0000SA0)
+  saved raw_data\cpi\bls_CUUR0000SA0_2005_2014.json
+  saved raw_data\cpi\bls_CUUR0000SA0_2015_2024.json
+  saved raw_data\cpi\bls_CUUR0000SA0_2025_2026.json
+  saved cleaned_data\cpi_u_monthly.csv and cleaned_data\cpi_u_annual_avg.csv
+All done.

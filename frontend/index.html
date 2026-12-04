@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work-Hour and Wage Gaps Between Immigrant and Native-Born Employees</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- d3 v7.9.0, bundled locally (lib/LICENSE-d3.txt) so the dashboard works offline -->
+  <script src="lib/d3.min.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Work-Hour and Wage Gaps Between Immigrant and Native-Born Employees</h1>
+    <p class="lede">
+      Weekly hours and hourly wages of immigrant vs. native-born employees (age 25–64, civilian wage
+      and salary workers), compared within the same education level and industry.
+      Data: American Community Survey PUMS (U.S. Census Bureau) — the 2020–2024 5-year sample for Views 1–2
+      and the 1-year samples 2009–2024 for View 3.
+    </p>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <!-- row 1: what to filter, how to reset, axis option -->
+    <div class="controls-row">
+      <label>Education
+        <select id="edu-select"></select>
+      </label>
+      <label>Industry
+        <select id="sector-select"></select>
+      </label>
+      <button id="clear-btn" class="btn-clear" type="button">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <circle cx="7" cy="7" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.6 4.6 9.4 9.4M9.4 4.6 4.6 9.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Clear filters
+      </button>
+      <span class="ctrl-divider" aria-hidden="true"></span>
+      <label class="check">
+        <input id="lock-axes" type="checkbox">
+        Lock axes across filters
+        <span class="check-note" title="Selections that include Mining use their own fixed hours range">(except Mining)</span>
+      </label>
+    </div>
+    <!-- row 2: colour legend first (left, where the eye starts), then the usage tip -->
+    <div class="controls-row controls-meta">
+      <div class="legend" aria-label="Legend">
+        <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-nat"/><circle cx="15" cy="6" r="4" class="pt-nat"/></svg>Native-born</span>
+        <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-imm"/><circle cx="15" cy="6" r="4" class="pt-imm"/></svg>Immigrant</span>
+      </div>
+      <span class="ctrl-divider" aria-hidden="true"></span>
+      <p class="multi-hint">Tip: <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click in Views 1–2 to select several education levels or industries.</p>
+    </div>
+    <p id="filter-error" class="filter-error" role="alert"></p>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>View 1 · Hours and wages by education</h2>
+        <p class="question"><span class="q-tag">Q1</span>At the same education level, do immigrant employees work
+          longer hours for lower hourly wages than native-born employees?</p>
+        <p class="sub" id="view1-sub"></p>
+        <div class="legend card-legend">
+          <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-metric"/><circle cx="15" cy="6" r="3.5" class="pt-metric"/></svg>Weekly hours (upper band, left axis)</span>
+          <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-metric dashed"/><rect x="11.5" y="2.5" width="7" height="7" class="pt-metric"/></svg>Median hourly wage (lower band, right axis)</span>
+        </div>
+      </div>
+      <div id="view1" class="chart"></div>
+      <p class="hint">Click an education level to filter View 2; Ctrl/⌘-click to select several. Hover for exact values.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>View 2 · Weekly hours by industry</h2>
+        <p class="question"><span class="q-tag">Q2</span>Within the same education level, in which industries do
+          immigrants work longer — or shorter — hours than native-born employees, and where is the gap largest?</p>
+        <p class="sub" id="view2-sub"></p>
+      </div>
+      <div id="view2" class="chart"></div>
+      <p class="hint">Sorted by gap (immigrant − native). Click an industry to filter View 1; Ctrl/⌘-click to select several.
+        Mining works far longer hours than every other industry, so it sits below the divider on its own axis
+        (shifted, same hours per cm), which lets the main axis zoom in on the other 16 industries.</p>
+    </section>
+
+    <section class="card wide" id="view3-card">
+      <div class="card-head">
+        <h2>View 3 · Wages and hours over time, 2009–2024</h2>
+        <p class="question"><span class="q-tag">Q3</span>From 2009 to 2024, as the immigrant share of employees grew,
+          did immigrant and native-born employees' wages and weekly hours move together, and did the immigrant–native
+          gaps narrow or widen?</p>
+        <p class="sub">Yearly values, all education levels and industries; wages in real 2024 dollars (CPI-U).
+          Single years, so not directly comparable to the 2020–2024 averages in Views 1–2.</p>
+        <label class="check card-toggle">
+          <input id="show-ratio" type="checkbox" checked>
+          Show immigrant ÷ native ratio (grey line, right axis)
+        </label>
+        <div class="legend card-legend">
+          <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-nat thin"/><circle cx="15" cy="6" r="3" class="pt-nat"/></svg>Native-born (left axis)</span>
+          <span class="lg-item"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-imm thin"/><circle cx="15" cy="6" r="3" class="pt-imm"/></svg>Immigrant (left axis)</span>
+          <span class="lg-item ratio-only"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="lg-ratio"/><path d="M15,2 L19,6 L15,10 L11,6 Z" class="pt-ratio"/></svg>Ratio immigrant ÷ native (right axis)</span>
+          <span class="lg-item ratio-only"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" class="parity"/></svg>Parity (ratio = 1)</span>
+          <span class="lg-item"><svg width="14" height="12"><rect x="2" y="1" width="10" height="11" class="share-bar"/></svg>Immigrant share of employees (bottom panel)</span>
+        </div>
+      </div>
+      <div id="view3" class="chart"></div>
+
+      <div id="year-slider" class="chart"></div>
+      <div class="slider-row">
+        <div class="slider-buttons">
+          <button id="year-prev" type="button" aria-label="Previous year">◀ Prev</button>
+          <button id="year-play" type="button" aria-label="Play through years">▶ Play</button>
+          <button id="year-next" type="button" aria-label="Next year">Next ▶</button>
+        </div>
+        <span class="hint">Drag the year button along the timeline, click a year, or use ← / → when the button is focused.</span>
+      </div>
+
+      <div id="year-box" class="year-box" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Immigrant = foreign born (NATIVITY = 2), incl. naturalized citizens. Statistics weighted by PWGTP; medians are
+    weighted medians. Hourly wage = annual wage ÷ (usual weekly hours × weeks worked, interval midpoint).
+    Hollow grey points mark cells with fewer than 100 respondents in either group.
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
